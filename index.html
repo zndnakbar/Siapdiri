@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SiapDiri v7.3 - Pusat Konten</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="text-slate-800">
+
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#dashboard" class="text-2xl font-extrabold nav-router"><span class="gradient-text">SiapDiri</span></a>
+            <div class="hidden md:flex items-center space-x-6 font-medium text-slate-600">
+                <a href="#dashboard" class="nav-link nav-router py-2">Dasbor</a>
+                <a href="#paths" class="nav-link nav-router py-2">Jalur Belajar</a>
+                <a href="#explore" class="nav-link nav-router py-2">Eksplorasi</a>
+                <a href="#konsultasi" class="nav-link nav-router py-2">Konsultasi</a>
+                <a href="#games" class="nav-link nav-router py-2">Game</a>
+            </div>
+            <a href="#profile" class="flex items-center space-x-3 card-hover rounded-full p-1 nav-router">
+                <img src="https://placehold.co/40x40/d1fae5/047857?text=A" alt="Avatar" class="w-10 h-10 rounded-full border-2 border-emerald-400">
+                <div class="hidden sm:block">
+                    <div id="user-name-header" class="font-bold text-sm"></div>
+                    <div id="user-xp-header" class="text-xs text-slate-500"></div>
+                </div>
+            </a>
+        </nav>
+    </header>
+
+    <main id="main-content" class="container mx-auto px-6 py-10 min-h-[70vh]"></main>
+    
+    <footer class="bg-slate-800 text-white mt-16">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <h3 class="font-bold text-lg">SiapDiri</h3>
+                    <p class="text-slate-400 mt-2 text-sm">Platform untuk melatih ketahanan mental dan keterampilan hidup, dibangun untuk generasi tangguh berikutnya.</p>
+                  <p class="text-slate-400 mt-2 text-sm">(Platform demo untuk lomba Business Plan Universitas Jember.)</p>
+
+                </div>
+                <div>
+                    <h4 class="font-semibold tracking-wider uppercase text-slate-400">Tautan</h4>
+                    <ul class="mt-4 space-y-2 text-slate-300">
+                        <li><a href="#about" class="nav-router hover:text-white">Tentang Kami</a></li>
+                        <li><a href="#paths" class="nav-router hover:text-white">Jalur Belajar</a></li>
+                        <li><a href="#pricing" class="nav-router hover:text-white">Harga</a></li>
+                    </ul>
+                </div>
+                 <div>
+                    <h4 class="font-semibold tracking-wider uppercase text-slate-400">Komunitas</h4>
+                    <ul class="mt-4 space-y-2 text-slate-300">
+                        <li><a href="#volunteer" class="nav-router hover:text-white">Volunteer</a></li>
+                        <li><a href="#contact" class="nav-router hover:text-white">Hubungi Kami</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-slate-700 pt-6 text-center text-slate-400 text-sm">
+                &copy; 2025 SiapDiri. Seluruh Hak Cipta Dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <div id="modal-container" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-[100] hidden modal-container">
+        <div id="modal-content" class="bg-white p-8 rounded-2xl shadow-2xl max-w-lg w-full relative modal-content">
+            <button class="modal-close-btn absolute top-4 right-4 text-slate-400 hover:text-slate-800"><i data-lucide="x"></i></button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+    <div id="article-modal-container" class="fixed inset-0 bg-white z-[100] hidden modal-container overflow-y-auto">
+        <div class="max-w-3xl mx-auto px-6 py-12">
+             <button class="modal-close-btn fixed top-4 right-4 bg-white/50 backdrop-blur-sm p-2 rounded-full text-slate-600 hover:text-slate-900"><i data-lucide="x"></i></button>
+             <div id="article-modal-body"></div>
+        </div>
+    </div>
+    <div id="toast-container" class="fixed top-8 right-8 z-[101] space-y-2"></div>
+
+    <div class="hidden">
+        <template id="template-explore">
+            <div class="page-content">
+                <div class="text-center mb-12">
+                    <h1 class="text-4xl font-extrabold mb-2">Pusat Konten</h1>
+                    <p class="text-lg text-slate-600 max-w-2xl mx-auto">Temukan wawasan, meditasi, dan suara alam untuk menenangkan jiwamu.</p>
+                </div>
+
+                <div class="mb-8 sticky top-20 z-40 bg-slate-50/80 backdrop-blur-lg p-4 rounded-xl border">
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <div class="relative flex-grow">
+                            <input type="search" id="search-input" placeholder="Cari judul konten..." class="w-full p-3 pl-10 border rounded-lg">
+                            <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"></i>
+                        </div>
+                        <div id="filter-buttons" class="flex items-center gap-2 overflow-x-auto pb-2">
+                            </div>
+                    </div>
+                </div>
+
+                <section id="featured-section" class="mb-12">
+                    </section>
+
+                 <section class="mb-12">
+                    <h2 class="text-3xl font-bold mb-6"><span class="gradient-text">Suara Alam</span></h2>
+                    <div id="soundscape-list" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        </div>
+                </section>
+
+                <section>
+                    <h2 class="text-3xl font-bold mb-6"><span class="gradient-text">Semua Konten</span></h2>
+                    <div id="explore-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        </div>
+                </section>
+            </div>
+        </template>
+        <template id="template-dashboard">
+            <div class="page-content">
+                <div class="grid lg:grid-cols-5 gap-12 items-center">
+                    <div class="lg:col-span-3 text-center lg:text-left">
+                        <h1 class="text-4xl md:text-5xl font-extrabold my-3 leading-tight">Selamat Datang, <span id="user-name-dashboard" class="gradient-text"></span>.</h1>
+                        <p class="text-lg text-slate-600 max-w-md mx-auto lg:mx-0">Setiap hari adalah kesempatan baru untuk bertumbuh.</p>
+                        <div id="quote-container" class="mt-6 border-l-4 border-emerald-400 pl-4">
+                            <p class="text-slate-700 italic"></p>
+                            <span class="font-semibold text-sm text-slate-500"></span>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-2">
+                        <svg id="hero-illustration" viewBox="0 0 200 187" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="illustration-title">
+                            <title id="illustration-title">Ilustrasi orang yang tenang dan bertumbuh</title>
+                            <path fill="#e0f2f1" d="M41.7,-60.7C55.4,-53.8,68.8,-46.1,75,-34.5C81.2,-22.9,80.2,-7.3,76.4,7.4C72.6,22.1,66,36,55.8,46.1C45.6,56.2,31.8,62.5,17.9,67.3C4,72.1,-10,75.4,-23.1,72.4C-36.2,69.4,-48.5,60.1,-58.5,48.7C-68.5,37.3,-76.3,23.8,-76.7,10.1C-77.1,-3.6,-70.1,-17.4,-61.8,-27.6C-53.5,-37.8,-43.9,-44.4,-33.8,-51.1C-23.7,-57.8,-13,-64.5,0.2,-66.2C13.4,-67.9,28,-67.5,41.7,-60.7Z" transform="translate(100 100)" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="mt-12 bg-white p-6 rounded-2xl shadow-md border">
+                    <h2 class="text-xl font-bold mb-4 text-center">Bagaimana Perasaanmu Hari Ini?</h2>
+                    <div id="mood-tracker" class="flex justify-around items-center mb-2">
+                        <button class="emoji-btn text-5xl p-2 rounded-full" data-action="mood-checkin" data-mood="senang">😊</button>
+                        <button class="emoji-btn text-5xl p-2 rounded-full" data-action="mood-checkin" data-mood="biasa">😐</button>
+                        <button class="emoji-btn text-5xl p-2 rounded-full" data-action="mood-checkin" data-mood="sedih">😔</button>
+                        <button class="emoji-btn text-5xl p-2 rounded-full" data-action="mood-checkin" data-mood="marah">😠</button>
+                        <button class="emoji-btn text-5xl p-2 rounded-full" data-action="mood-checkin" data-mood="cemas">😟</button>
+                    </div>
+                    <p id="mood-response" class="text-center text-emerald-600 font-semibold h-6"></p>
+                </div>
+                <div class="mt-8">
+                    <h2 class="text-2xl font-bold mb-6">Aksi Cepat</h2>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-2xl shadow-md border card-hover">
+                            <h3 class="font-bold text-lg">🚀 Misi Harianmu</h3>
+                            <p id="daily-mission-title" class="text-slate-600 text-sm my-2"></p>
+                            <button id="daily-mission-btn" data-action="start-mission" class="w-full mt-4 text-sm btn-primary font-semibold py-2 px-4 rounded-lg">Mulai Misi</button>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl shadow-md border card-hover">
+                            <h3 class="font-bold text-lg">💬 Ngobrol dengan TemanAI</h3>
+                            <p class="text-slate-600 text-sm my-2">TemanAI siap mendengarkan ceritamu, kapan saja.</p>
+                            <a href="#chatbot" class="nav-router block w-full mt-4 text-center text-sm bg-sky-100 text-sky-700 font-semibold py-2 px-4 rounded-lg">Mulai Mengobrol</a>
+                        </div>
+                         <div class="bg-white p-6 rounded-2xl shadow-md border card-hover">
+                            <h3 class="font-bold text-lg">🎮 Mainkan Game Seru</h3>
+                            <p class="text-slate-600 text-sm my-2">Latih fokus dan tenangkan pikiran dengan game interaktif.</p>
+                            <a href="#games" class="nav-router block w-full mt-4 text-center text-sm bg-emerald-100 text-emerald-700 font-semibold py-2 px-4 rounded-lg">Lihat Game</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+        <template id="template-konsultasi">
+            <div class="page-content">
+                <div class="text-center mb-12">
+                    <h1 class="text-4xl font-extrabold mb-2">Dukungan Profesional, Kapan Saja</h1>
+                    <p class="text-lg text-slate-600 max-w-2xl mx-auto">Anda tidak sendirian. Pilih jalur dukungan yang paling nyaman untukmu.</p>
+                </div>
+                <section class="mt-16">
+                    <h2 class="text-3xl font-bold mb-6"><span class="gradient-text">Konseling Profesional</span></h2>
+                    <p class="text-slate-600 mb-8 max-w-3xl">Untuk penanganan lebih mendalam, konsultasikan dengan psikolog berlisensi kami. Sesi ini bersifat rahasia dan merupakan layanan berbayar per sesi untuk semua pengguna.</p>
+                    <div id="psychologist-list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+                </section>
+                <section class="mt-16">
+                    <h2 class="text-3xl font-bold mb-6"><span class="gradient-text">Teman Cerita Terlatih</span></h2>
+                    <p class="text-slate-600 mb-8 max-w-3xl">Butuh teman untuk berbagi cerita tanpa dihakimi? Para Relawan Pendengar kami (mahasiswa psikologi terlatih) siap mendengarkanmu. Sesi ini berfokus pada dukungan emosional, bukan terapi. <span class="font-semibold text-sky-600">Fitur eksklusif untuk Anggota Premium.</span></p>
+                    <div id="peer-listener-list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+                    <div id="peer-listener-cta" class="hidden"></div>
+                </section>
+            </div>
+        </template>
+        <template id="template-volunteer">
+            <div class="page-content">
+                <div class="text-center mb-12">
+                    <h1 class="text-4xl font-extrabold mb-2">Beri Makna, Temukan Syukur</h1>
+                    <p class="text-lg text-slate-600 max-w-2xl mx-auto">Membantu orang lain adalah salah satu cara terbaik untuk membantu diri sendiri. Yuk, sebarkan kebaikan!</p>
+                </div>
+                <div id="volunteer-list" class="space-y-6"></div>
+            </div>
+        </template>
+        <template id="template-games">
+            <div class="page-content">
+                <div class="text-center mb-12">
+                    <h1 class="text-4xl font-extrabold mb-2">Pusat Permainan</h1>
+                    <p class="text-lg text-slate-600 max-w-2xl mx-auto">Latih pikiran dengan cara yang seru dan menenangkan.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <a href="#game-breathing" class="nav-router card-hover bg-white p-6 rounded-2xl shadow-lg border block">
+                        <div class="bg-sky-100 text-sky-600 p-3 rounded-xl inline-block mb-4"><i data-lucide="wind"></i></div>
+                        <h3 class="text-xl font-bold mb-2">Pernapasan Sadar</h3>
+                        <p class="text-slate-600">Game interaktif untuk menenangkan pikiran dan tubuhmu melalui pernapasan.</p>
+                    </a>
+                    <a href="#game-catch" class="nav-router card-hover bg-white p-6 rounded-2xl shadow-lg border block">
+                        <div class="bg-yellow-100 text-yellow-600 p-3 rounded-xl inline-block mb-4"><i data-lucide="smile"></i></div>
+                        <h3 class="text-xl font-bold mb-2">Refleks Ceria</h3>
+                        <p class="text-slate-600">Latih fokusmu dengan menangkap emoji positif dan menghindari yang negatif.</p>
+                    </a>
+                </div>
+            </div>
+        </template>
+         <template id="template-game-catch">
+            <div class="page-content text-center max-w-2xl mx-auto">
+                <h1 class="text-4xl font-extrabold mb-2">Game: <span class="gradient-text">Refleks Ceria</span></h1>
+                <p class="text-slate-600 mb-4">Tangkap emoji 😊 dan hindari 😠! Dapatkan skor tertinggi dalam 30 detik.</p>
+                <div class="bg-white p-4 rounded-xl shadow-lg border">
+                    <div class="flex justify-between items-center font-bold text-lg mb-4">
+                        <div>Skor: <span id="catch-score">0</span></div>
+                        <div>Waktu: <span id="catch-timer">30</span></div>
+                    </div>
+                    <div id="catch-game-area" class="relative w-full h-96 bg-sky-50 rounded-lg overflow-hidden cursor-pointer">
+                    </div>
+                </div>
+                <button id="catch-start-btn" class="mt-6 btn-primary font-bold py-3 px-8 rounded-lg">Mulai Bermain</button>
+            </div>
+        </template>
+        <template id="template-game-breathing">
+            <div class="page-content text-center max-w-2xl mx-auto">
+                <h1 class="text-4xl font-extrabold mb-4">Game: <span class="gradient-text">Pernapasan Sadar</span></h1>
+                <p class="text-slate-600 mb-8">Ikuti animasi dan instruksi untuk menenangkan pikiran dan tubuhmu.</p>
+                <div class="relative w-64 h-64 md:w-80 md:h-80 mx-auto flex items-center justify-center">
+                    <div id="breathing-circle" class="w-full h-full bg-gradient-to-br from-sky-400 to-emerald-400 rounded-full" style="transform: scale(0.6);"></div>
+                    <span id="breathing-text" class="absolute font-bold text-white text-2xl">Mulai</span>
+                </div>
+                <button id="start-breathing-btn" class="mt-8 btn-primary font-bold py-3 px-8 rounded-lg">Mulai Sesi</button>
+                <button id="end-breathing-btn" data-action="complete-game" data-xp="30" class="mt-8 hidden bg-rose-500 text-white font-bold py-3 px-8 rounded-lg">Akhiri & Klaim 30 XP</button>
+            </div>
+        </template>
+        <template id="template-chatbot">
+             <div class="page-content max-w-2xl mx-auto">
+                <h1 class="text-4xl font-extrabold mb-8 text-center"><span class="gradient-text">TemanAI</span></h1>
+                <div class="bg-white p-4 rounded-2xl shadow-md border">
+                    <div id="chat-log" class="h-96 overflow-y-auto p-4 flex flex-col space-y-4 mb-4"></div>
+                    <div id="chat-suggestions" class="p-2 flex flex-wrap gap-2 border-t"></div>
+                    <div class="flex space-x-2 p-2 border-t">
+                        <input type="text" id="chat-input" class="flex-grow p-3 border rounded-lg focus:ring-2" placeholder="Ketik ceritamu di sini...">
+                        <button id="chat-send-btn" class="bg-sky-500 text-white p-3 rounded-lg hover:bg-sky-600"><i data-lucide="send"></i></button>
+                    </div>
+                </div>
+            </div>
+        </template>
+        <template id="template-paths">
+            <div class="page-content">
+                <h1 class="text-4xl font-extrabold mb-10 text-center">Pilih <span class="gradient-text">Petualangan Belajarmu</span></h1>
+                <div id="paths-list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+            </div>
+        </template>
+        <template id="template-path-detail">
+            <div class="page-content max-w-4xl mx-auto">
+                <a href="#paths" class="nav-router text-sky-600 font-semibold mb-6 inline-flex items-center"><i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i> Kembali</a>
+                <h1 id="path-detail-title" class="text-4xl font-extrabold mb-2"></h1>
+                <p id="path-detail-description" class="text-lg text-slate-600 mb-8"></p>
+                <div id="path-detail-missions" class="space-y-4"></div>
+            </div>
+        </template>
+        <template id="template-profile">
+             <div class="page-content max-w-4xl mx-auto">
+                 <div class="bg-white rounded-2xl shadow-md p-8 relative">
+                    <button data-action="edit-profile" class="absolute top-4 right-4 bg-slate-100 hover:bg-slate-200 text-slate-600 p-2 rounded-full">
+                        <i data-lucide="pencil" class="w-4 h-4"></i>
+                    </button>
+                    <div class="flex flex-col md:flex-row items-center text-center md:text-left">
+                        <img src="https://placehold.co/128x128/d1fae5/047857?text=A" class="w-32 h-32 rounded-full border-4 border-emerald-500 mb-4 md:mb-0 md:mr-8">
+                        <div>
+                            <div class="flex items-center justify-center md:justify-start gap-2">
+                               <h1 id="user-name-profile" class="text-3xl font-bold"></h1>
+                               <span id="user-plan-badge" class="text-xs font-bold px-2 py-0.5 rounded-full"></span>
+                            </div>
+                            <p class="text-slate-500 mb-2">Level <span id="user-level-profile"></span> - <span id="user-title-profile"></span></p>
+                            <div class="w-full bg-slate-200 rounded-full h-2.5 mt-4">
+                                <div id="user-xp-bar-profile" class="bg-sky-600 h-2.5 rounded-full" style="width: 0%"></div>
+                            </div>
+                            <p id="user-xp-progress-profile" class="text-xs text-slate-500 mt-1 text-right"></p>
+                        </div>
+                    </div>
+                 </div>
+                 <div class="mt-8">
+                    <h2 class="text-2xl font-bold mb-4">Lencana & Pencapaian</h2>
+                    <div id="achievements-list" class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center"></div>
+                 </div>
+             </div>
+        </template>
+        <template id="template-pricing">
+             <div class="page-content max-w-4xl mx-auto">
+                <h1 class="text-4xl font-extrabold mb-10 text-center">Jadilah Anggota <span class="gradient-text">Premium</span></h1>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div id="plan-free" class="bg-white p-8 rounded-2xl shadow-lg border-2">
+                        <h3 class="text-2xl font-bold">Gratis</h3>
+                        <p class="text-slate-500 mt-2">Mulai perjalananmu tanpa biaya.</p>
+                        <p class="text-4xl font-extrabold my-6">Rp 0</p>
+                        <ul class="space-y-3 text-slate-600">
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-emerald-500 mr-2"></i>Akses Jalur Belajar Dasar</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-emerald-500 mr-2"></i>Akses Terbatas ke Eksplorasi</li>
+                            <li class="flex items-center"><i data-lucide="x" class="w-5 h-5 text-rose-500 mr-2"></i>Semua Jalur & Misi</li>
+                            <li class="flex items-center"><i data-lucide="x" class="w-5 h-5 text-rose-500 mr-2"></i>Akses Penuh TemanAI</li>
+                            <li class="flex items-center"><i data-lucide="x" class="w-5 h-5 text-rose-500 mr-2"></i>Sesi dengan Teman Cerita</li>
+                        </ul>
+                        <button data-action="select-plan" data-plan="free" class="w-full mt-8 font-bold py-3 rounded-lg"></button>
+                    </div>
+                    <div id="plan-premium" class="bg-white p-8 rounded-2xl shadow-lg border-2 relative">
+                        <div class="absolute top-0 -translate-y-1/2 left-1/2 -translate-x-1/2 bg-sky-400 text-white px-4 py-1 rounded-full text-sm font-semibold">POPULER</div>
+                        <h3 class="text-2xl font-bold">Premium</h3>
+                        <p class="text-slate-500 mt-2">Buka semua fitur.</p>
+                        <p class="text-4xl font-extrabold my-6">Rp 39.999<span class="text-lg font-medium text-slate-500">/bln</span></p>
+                        <ul class="space-y-3 text-slate-600">
+                           <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-emerald-500 mr-2"></i>Akses Jalur Belajar Dasar</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-emerald-500 mr-2"></i>Akses Terbatas ke Eksplorasi</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-emerald-500 mr-2"></i><b>Semua</b> Jalur & Misi</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-emerald-500 mr-2"></i>Akses <b>Penuh</b> TemanAI</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-emerald-500 mr-2"></i>Sesi dengan <b>Teman Cerita</b></li>
+                        </ul>
+                        <button data-action="select-plan" data-plan="premium" class="w-full mt-8 btn-primary font-bold py-3 rounded-lg"></button>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
